@@ -65,9 +65,12 @@ def package():
     check_pdfs()
     OUT.mkdir(exist_ok=True)
     full={n:(ROOT/n).read_bytes() for n in [
-        'README.md','CHANGELOG.md','LICENSE','licenses/Code.txt','specimen.html',
+        'README.md','docs/README.ru.md','CHANGELOG.md','LICENSE','licenses/Code.txt','specimen.html',
         'web/families.js','web/fonts.css','docs/Guide.md','docs/Sources.md',
         'docs/Glyphs.pdf','docs/Mashinka.pdf','docs/Print-Tests.pdf']}
+    for filename in ['mashinka.png','digital-print.png','typefaces.png','ru.svg','en.svg']:
+        rel='docs/images/'+filename
+        full[rel]=(ROOT/rel).read_bytes()
     assert len(FAMILIES)==10 and CSS.count('@font-face')==20
     files=[]
     for f in FAMILIES:
@@ -98,7 +101,7 @@ def package():
             f"Лицензия на шрифты / Font license — {terms}\n"
             "CSS — licenses/Code.txt\n").encode()
         files.append(bundle(stem+'-'+VERSION,payload))
-    assert len(full)==62
+    assert len(full)==68
     files.append(bundle('Mashinka-'+VERSION,full))
     (OUT/'SHA256SUMS.txt').write_text(''.join(f'{digest(f.read_bytes())}  {f.name}\n' for f in sorted(files)))
     print('Verified',len(files),'ZIP archives')
