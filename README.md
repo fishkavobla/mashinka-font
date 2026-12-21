@@ -3,7 +3,7 @@
 ![Mashinka — typewriter fonts for Cyrillic and Latin](docs/images/mashinka.png)
 
 <p align="center">
-  <strong><a href="https://github.com/fishkavobla/mashinka-font/releases/download/v1.2.0/Mashinka-1.2.0.zip">Download all fonts</a></strong> ·
+  <strong><a href="https://github.com/fishkavobla/mashinka-font/releases/download/v1.2.1/Mashinka-1.2.1.zip">Download all fonts</a></strong> ·
   <a href="https://github.com/fishkavobla/mashinka-font/releases/latest">Individual downloads</a> ·
   <a href="docs/Mashinka.pdf">Specimen PDF</a>
 </p>
