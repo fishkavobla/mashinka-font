@@ -8,9 +8,11 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import pikepdf
 from fontTools.ttLib import TTFont
 
-ROOT = Path(__file__).resolve().parents[1]
+# Pass a distribution checkout to package its README, LICENSE and samples.
+import sys
+ROOT = Path(sys.argv[1]).resolve() if __name__ == '__main__' and len(sys.argv)>1 else Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist'
-VERSION = '1.2.0'
+VERSION = '1.2.1'
 FAMILIES = json.loads((ROOT/'web/families.js').read_text().split('=',1)[1].strip().rstrip(';'))
 CSS = (ROOT/'web/fonts.css').read_text()
 
@@ -66,7 +68,7 @@ def package():
     OUT.mkdir(exist_ok=True)
     full={n:(ROOT/n).read_bytes() for n in [
         'README.md','docs/README.ru.md','CHANGELOG.md','LICENSE','licenses/Code.txt','specimen.html',
-        'web/families.js','web/fonts.css','docs/Guide.md','docs/Sources.md',
+        'web/families.js','web/fonts.css','docs/Guide.md',
         'docs/Glyphs.pdf','docs/Mashinka.pdf','docs/Print-Tests.pdf']}
     for filename in ['mashinka.png','digital-print.png','typefaces.png','ru.svg','en.svg']:
         rel='docs/images/'+filename
@@ -94,14 +96,13 @@ def package():
         payload['web/fonts.css']=''.join(styles).encode()
         payload['licenses/Code.txt']=full['licenses/Code.txt']
         payload['README.txt']=(f"{f['digital']} + {f['print']}\nhttps://ivuk.su/mashinka/\n\n"
-            f"Установите TTF для документов. Для сайта подключите web/fonts.css.\n"
-            f"Install the TTF files for documents. For websites use web/fonts.css.\n"
-            f"Кегль для чтения / Reading size — {f['recommendedPt']} pt.\n"
-            f"Шаг при 12 пт / Pitch at 12 pt — {f['pitchMm']} mm.\n"
-            f"Лицензия на шрифты / Font license — {terms}\n"
+            "Install the TTF files for documents. For websites use web/fonts.css.\n"
+            f"Suggested reading size — {f['recommendedPt']} pt.\n"
+            f"Character pitch at 12 pt — {f['pitchMm']} mm.\n"
+            f"Font license — {terms}\n"
             "CSS — licenses/Code.txt\n").encode()
         files.append(bundle(stem+'-'+VERSION,payload))
-    assert len(full)==68
+    assert len(full)==67
     files.append(bundle('Mashinka-'+VERSION,full))
     (OUT/'SHA256SUMS.txt').write_text(''.join(f'{digest(f.read_bytes())}  {f.name}\n' for f in sorted(files)))
     print('Verified',len(files),'ZIP archives')
