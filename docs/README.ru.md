@@ -17,7 +17,7 @@
 <details>
 <summary><strong>Посмотреть все десять гарнитур Print</strong></summary>
 
-![Образцы Москвы, Underwood, Rheinmetall, Blick, Mignon, Bambino, двух Hermes Baby, Sholes и Simplex](images/typefaces.png)
+![В образцах Print для Москвы, Underwood, Rheinmetall, Blick и Mignon сверху кириллица, снизу латиница. У Bambino и Baby RU показана кириллица, у Baby Latin, Sholes и Simplex — латиница.](images/typefaces.png)
 
 </details>
 

@@ -17,7 +17,7 @@ I made these fonts for my project [Mashinka](https://ivuk.su/mashinka/), where y
 <details>
 <summary><strong>See all ten typefaces in Print</strong></summary>
 
-![Print samples from Moskva, Underwood, Rheinmetall, Blick, Mignon, Bambino, both Hermes Baby machines, Sholes and Simplex](docs/images/typefaces.png)
+![Print samples with Cyrillic above Latin for Moskva, Underwood, Rheinmetall, Blick and Mignon. Bambino and Baby RU show Cyrillic. Baby Latin, Sholes and Simplex show Latin.](docs/images/typefaces.png)
 
 </details>
 
