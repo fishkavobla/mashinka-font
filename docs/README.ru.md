@@ -3,7 +3,7 @@
 ![Mashinka — машинописные шрифты с кириллицей и латиницей](images/mashinka.png)
 
 <p align="center">
-  <strong><a href="https://github.com/fishkavobla/mashinka-font/releases/download/v1.2.0/Mashinka-1.2.0.zip">Скачать все шрифты</a></strong> ·
+  <strong><a href="https://github.com/fishkavobla/mashinka-font/releases/download/v1.2.1/Mashinka-1.2.1.zip">Скачать все шрифты</a></strong> ·
   <a href="https://github.com/fishkavobla/mashinka-font/releases/latest">Скачать по отдельности</a> ·
   <a href="Mashinka.pdf">Каталог в PDF</a>
 </p>

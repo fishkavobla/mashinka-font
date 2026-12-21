@@ -1,5 +1,10 @@
 # Mashinka
 
+## 1.2.1
+
+- English README with a Russian translation and screenshots of all ten typefaces.
+- Updated download packages and links. Font files are unchanged.
+
 ## 1.2.0
 
 - Standalone source masters and build scripts.
