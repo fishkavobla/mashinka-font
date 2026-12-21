@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="32" viewBox="0 0 130 32" role="img" aria-label="На русском">
+  <rect x=".5" y=".5" width="129" height="31" rx="6" fill="#243730" stroke="#718278"/>
+  <g stroke="#fff9ee" fill="none" stroke-width="1.25">
+    <circle cx="18" cy="16" r="7.5"/>
+    <ellipse cx="18" cy="16" rx="3.3" ry="7.5"/>
+    <path d="M10.5 16h15"/>
+  </g>
+  <text x="35" y="21" fill="#fff9ee" font-family="Arial, sans-serif" font-size="14" font-weight="bold">На русском</text>
+</svg>
