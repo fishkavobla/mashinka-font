@@ -1,0 +1,160 @@
+/* Mashinka Moskva 8M Digital | ../licenses/Moskva8M.txt */
+@font-face {
+  font-family: 'Mashinka Moskva 8M Digital';
+  src: url('./MashinkaMoskva8MDigital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Moskva 8M Print | ../licenses/Moskva8M.txt */
+@font-face {
+  font-family: 'Mashinka Moskva 8M Print';
+  src: url('./MashinkaMoskva8MPrint.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Underwood 5 Digital | ../licenses/Underwood5.txt */
+@font-face {
+  font-family: 'Mashinka Underwood 5 Digital';
+  src: url('./MashinkaUnderwood5Digital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Underwood 5 Print | ../licenses/Underwood5.txt */
+@font-face {
+  font-family: 'Mashinka Underwood 5 Print';
+  src: url('./MashinkaUnderwood5Print.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka GS Digital | ../licenses/GS.txt */
+@font-face {
+  font-family: 'Mashinka GS Digital';
+  src: url('./MashinkaGSDigital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka GS Print | ../licenses/GS.txt */
+@font-face {
+  font-family: 'Mashinka GS Print';
+  src: url('./MashinkaGSPrint.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Blick 5 Digital | ../licenses/Blick5.txt */
+@font-face {
+  font-family: 'Mashinka Blick 5 Digital';
+  src: url('./MashinkaBlick5Digital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Blick 5 Print | ../licenses/Blick5.txt */
+@font-face {
+  font-family: 'Mashinka Blick 5 Print';
+  src: url('./MashinkaBlick5Print.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Mignon 3 Digital | ../licenses/Mignon3.txt */
+@font-face {
+  font-family: 'Mashinka Mignon 3 Digital';
+  src: url('./MashinkaMignon3Digital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Mignon 3 Print | ../licenses/Mignon3.txt */
+@font-face {
+  font-family: 'Mashinka Mignon 3 Print';
+  src: url('./MashinkaMignon3Print.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Bambino Digital | ../licenses/Bambino.txt */
+@font-face {
+  font-family: 'Mashinka Bambino Digital';
+  src: url('./MashinkaBambinoDigital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Bambino Print | ../licenses/Bambino.txt */
+@font-face {
+  font-family: 'Mashinka Bambino Print';
+  src: url('./MashinkaBambinoPrint.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Baby RU Digital | ../licenses/BabyRU.txt */
+@font-face {
+  font-family: 'Mashinka Baby RU Digital';
+  src: url('./MashinkaBabyRUDigital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Baby RU Print | ../licenses/BabyRU.txt */
+@font-face {
+  font-family: 'Mashinka Baby RU Print';
+  src: url('./MashinkaBabyRUPrint.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Baby Latin Digital | ../licenses/BabyLatin.txt */
+@font-face {
+  font-family: 'Mashinka Baby Latin Digital';
+  src: url('./MashinkaBabyLatinDigital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Baby Latin Print | ../licenses/BabyLatin.txt */
+@font-face {
+  font-family: 'Mashinka Baby Latin Print';
+  src: url('./MashinkaBabyLatinPrint.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Sholes Digital | ../licenses/Sholes.txt */
+@font-face {
+  font-family: 'Mashinka Sholes Digital';
+  src: url('./MashinkaSholesDigital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Sholes Print | ../licenses/Sholes.txt */
+@font-face {
+  font-family: 'Mashinka Sholes Print';
+  src: url('./MashinkaSholesPrint.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Simplex Digital | ../licenses/Simplex.txt */
+@font-face {
+  font-family: 'Mashinka Simplex Digital';
+  src: url('./MashinkaSimplexDigital.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mashinka Simplex Print | ../licenses/Simplex.txt */
+@font-face {
+  font-family: 'Mashinka Simplex Print';
+  src: url('./MashinkaSimplexPrint.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

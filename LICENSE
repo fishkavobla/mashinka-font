@@ -1,0 +1,35 @@
+Mashinka Type Collection
+Copyright (c) 2026 Ivan Vukolov for the Mashinka contributions.
+https://ivuk.su/mashinka/
+
+The following terms apply separately to each family. They cover its Digital
+and Print fonts, both TTF and WOFF2, and the corresponding JSON master.
+Each listed file contains the complete applicable notices and terms.
+Preserve them with redistributed copies.
+
+SIL Open Font License 1.1
+
+  Mashinka Baby Latin    licenses/BabyLatin.txt   sources/latin.json
+  Mashinka Baby RU       licenses/BabyRU.txt      sources/cyrillic.json
+  Mashinka Bambino       licenses/Bambino.txt     sources/bambino.json
+  Mashinka Blick 5       licenses/Blick5.txt      sources/blick.json
+  Mashinka GS            licenses/GS.txt          sources/rheinmetall.json
+  Mashinka Moskva 8M     licenses/Moskva8M.txt    sources/moskva.json
+  Mashinka Sholes        licenses/Sholes.txt      sources/sholes.json
+  Mashinka Simplex       licenses/Simplex.txt     sources/simplex.json
+
+DejaVu terms including Bitstream Vera and Arev notices
+
+  Mashinka Mignon 3      licenses/Mignon3.txt      sources/mignon.json
+  Mashinka Underwood 5   licenses/Underwood5.txt   sources/underwood.json
+
+The MIT License in licenses/Code.txt applies to the build and verification
+scripts and the HTML, CSS and JavaScript of the interactive specimen.
+It does not replace the font licenses.
+
+You may reproduce and redistribute the accompanying documentation and
+sample PDFs unchanged with this collection, retaining these notices.
+Embedded fonts remain subject to their respective terms.
+
+Product names identify the historical machines studied. This is an
+independent project. No manufacturer endorsement is implied.

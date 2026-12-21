@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пишущая машинка · Проба шрифтов</title>
+<link rel="stylesheet" href="web/fonts.css">
+<style>
+:root{--ink:#212321;--red:#b6341b;--line:#c8c6ba;--paper:#fffef8;--size:20pt}
+*{box-sizing:border-box}
+body{margin:0;background:#eeede5;color:var(--ink);font:16px/1.45 Arial,sans-serif}
+main{width:min(94%,1500px);margin:0 auto;padding:clamp(20px,4vw,70px) 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:5px solid;padding:14px 0}
+small,label,.tag,output{font:bold 12px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em}
+.tag{color:var(--red)}
+h1{font:normal clamp(40px,6.2vw,100px)/1.08 Georgia,serif;letter-spacing:-.05em;margin:.32em 0 .45em}
+button,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:3px;background:var(--paper);padding:10px 12px;min-width:0}
+button,select,input{cursor:pointer;accent-color:var(--red)}
+button{font-size:14px;background:none;border-color:currentColor}
+button[aria-pressed=true],button:hover{background:var(--ink);color:var(--paper)}
+#print{background:var(--red);color:white;border-color:var(--red);padding-inline:22px}
+#print:hover{background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.3fr;align-items:end;gap:16px 30px}
+label,textarea,select,input{display:block;width:100%}
+label{margin-bottom:6px}
+input{margin:0;height:45px}
+textarea{resize:vertical;min-height:84px;grid-column:1/-1}
+.editor{grid-column:1/-1;min-width:0}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0 16px}
+article{background:var(--paper);padding:clamp(18px,2.4vw,40px);border:1px solid #dbd8cb;box-shadow:0 3px 4px #39311b0a}
+h2{font:normal 20px/1.4 Arial,sans-serif;margin:12px 0 0;padding-bottom:14px;border-bottom:1px solid;overflow-wrap:anywhere}
+.proof{font-size:var(--size);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-synthesis:none;font-variant-ligatures:contextual;font-feature-settings:"calt" 1;min-height:7em;margin:1em 0}
+.repeat{min-height:0;margin:12px 0 0}
+.rule{border-top:1px dashed var(--line);padding-top:14px}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:8px}
+footer{align-items:baseline;color:#595952;font-size:14px}
+#missing,#status{color:var(--red);overflow-wrap:anywhere}
+@media(max-width:920px){.controls{grid-template-columns:1fr 1fr}.controls>.buttons{grid-row:2;grid-column:1/-1}.pair{grid-template-columns:1fr}.proof{min-height:0}}
+@media(max-width:540px){.controls{grid-template-columns:1fr;gap:12px}.controls>.buttons{grid-row:auto}main{width:91%}header{border-width:3px}small{font-size:10px}#print{padding:8px 12px}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+body,article{background:white}
+main{width:100%;padding:0}
+header{padding:4px 0}
+h1{font-size:24pt}
+button,.controls,footer{display:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:6mm}
+article{padding:4mm;box-shadow:none}
+.proof{min-height:0}
+h2{font-size:12pt}
+.rule{break-inside:avoid}
+}
+</style>
+<main>
+<header><small><a href="https://ivuk.su/mashinka/">Пишущая машинка</a> &nbsp; / &nbsp; Проба шрифтов</small><button id="print">Печать / PDF</button></header>
+<h1 id="title"></h1>
+<section class="controls" aria-label="Настройки пробы">
+<div><label for="model">Модель</label><select id="model"></select></div>
+<div><div class="row"><label for="size" style="width:auto">Кегль</label><output for="size" id="value"></output></div><input id="size" type="range" min="8" max="72" value="12"></div>
+<div class="buttons"><button id="original">Шаг машинки · 12 пт</button><button id="reading">Для чтения</button></div>
+<div class="row editor"><label style="width:auto;margin:0" for="text">Ваш текст</label>
+<div class="buttons"><button id="reset">Текст образца</button><button id="repeats">Серия ударов</button><button id="all">Все знаки</button></div></div>
+<div class="editor"><textarea rows="3" id="text" spellcheck="false"></textarea></div>
+</section>
+<div id="missing" role="status"></div>
+<div id="status" role="status"></div>
+<section class="pair" aria-label="Сравнение шрифтов">
+<article><div class="row"><span class="tag">01 / Digital</span><small>Чистый контур</small></div><h2></h2><div class="proof"></div><div class="rule"><small>Повтор литеры</small><div class="proof repeat"></div></div></article>
+<article><div class="row"><span class="tag">02 / Print</span><small>Оттиск</small></div><h2></h2><div class="proof"></div><div class="rule"><small>Повтор литеры</small><div class="proof repeat"></div></div></article>
+</section>
+<footer>В Print включены контекстные замены OpenType (calt). Знаки, которых нет в шрифте, браузер возьмёт из системного шрифта.
+<nav aria-label="Материалы">
+<a id="terms">Лицензия</a><a href="docs/Guide.md">Руководство</a><a href="docs/Mashinka.pdf">Каталог</a><a href="docs/Glyphs.pdf">Все оттиски</a><a href="docs/Print-Tests.pdf">Пробная печать</a>
+</nav></footer>
+</main>
+<script src="web/families.js"></script>
+<script>
+const byId=id=>document.getElementById(id);
+const model=byId('model'), field=byId('text'), size=byId('size');
+const familiesList=window.families||[];
+let sizing='reading';
+let mode='sample', generation=0;
+function resize(){
+  const family=familiesList[model.selectedIndex];
+  if(family){
+    if(sizing==='reading') size.value=family.recommendedPt;
+    if(sizing==='original') size.value=12;
+    byId('reading').textContent='Для чтения · '+family.recommendedPt+' пт';
+    for (const key of ['original','reading']) byId(key).setAttribute('aria-pressed',String(sizing===key));
+  }
+  document.documentElement.style.setProperty('--size',size.value+'pt');
+  byId('value').textContent=size.value+' пт';
+}
+function render(){
+  const family=familiesList[model.selectedIndex];
+  const letters=[...new Set([...family.sample].filter(c=>/\p{L}/u.test(c)))];
+  const repeated=letters.slice(0,3).map(c=>c.repeat(4)).join(' ');
+  if(mode==='all') field.value=family.characters.match(/.{1,16}/gu).join('\n');
+  if(mode==='sample') field.value=family.sample;
+  if(mode==='series') field.value=letters.slice(0,8).map(c=>c.repeat(12)).join('\n');
+  const missing=[...new Set([...field.value.normalize("NFC")].filter(c=>!/\s/u.test(c)&&!family.characters.includes(c)))];
+  byId('missing').textContent=missing.length?'Системный шрифт подставит '+missing.join(' '):'';
+  document.querySelectorAll('article').forEach(article=>{
+    article.querySelector('.proof').textContent=field.value;
+    article.querySelector('.repeat').textContent=repeated;
+  });
+}
+async function choose(){
+  const family=familiesList[model.selectedIndex], ticket=++generation;
+  byId('title').textContent=family.label;
+  byId('terms').href=family.license;
+  byId('terms').textContent='Лицензия · '+family.label;
+  resize();
+  byId('status').textContent='';
+  const names=[family.digital,family.print];
+  document.querySelectorAll('article').forEach((article,i)=>{
+    article.querySelector('h2').textContent=names[i];
+    article.querySelectorAll('.proof').forEach(p=>p.style.fontFamily='"'+names[i]+'", monospace');
+  });
+  render();
+  try{
+    const loaded=await Promise.all(names.map(name=>document.fonts.load('16px "'+name+'"',family.sample)));
+    if(loaded.some(group=>!group.length)) throw Error();
+  }catch{
+    if(ticket===generation) byId('status').textContent='Не удалось загрузить шрифты. Проверьте, что папка web лежит рядом с пробником.';
+  }
+}
+familiesList.forEach(f=>model.add(new Option(f.label)));
+model.onchange=choose;
+size.oninput=()=>{sizing='custom';resize()};
+for (const key of ['original','reading']) byId(key).onclick=()=>{sizing=key;resize()};
+byId('all').onclick=()=>{mode='all';render()};
+field.oninput=()=>{mode='custom';render()};
+byId('reset').onclick=()=>{mode='sample';render()};
+byId('repeats').onclick=()=>{mode='series';render()};
+byId('print').onclick=async()=>{await document.fonts.ready;window.print()};
+resize();
+if(familiesList.length) choose();
+else byId('status').textContent='Список шрифтов не найден. Откройте пробник из распакованного архива вместе с папкой web.';
+</script>
+</html>
